@@ -1,42 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Dark Portfolio Design System - Cosmic Theme */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Dark Cosmic Background System */
+    --background: 224 15% 6%;
+    --background-secondary: 223 14% 8%;
+    --background-tertiary: 224 13% 10%;
+    --foreground: 210 20% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Card System */
+    --card: 224 15% 8%;
+    --card-secondary: 223 14% 10%;
+    --card-foreground: 210 20% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 224 15% 8%;
+    --popover-foreground: 210 20% 95%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary Accent - Cyan Glow */
+    --primary: 189 100% 60%;
+    --primary-glow: 189 100% 65%;
+    --primary-foreground: 224 15% 6%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Purple Accent */
+    --secondary: 264 83% 65%;
+    --secondary-glow: 264 83% 70%;
+    --secondary-foreground: 210 20% 95%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted Elements */
+    --muted: 224 13% 12%;
+    --muted-foreground: 215 15% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - Electric Blue */
+    --accent: 213 100% 65%;
+    --accent-glow: 213 100% 70%;
+    --accent-foreground: 224 15% 6%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 20% 95%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 224 13% 15%;
+    --input: 224 13% 12%;
+    --ring: 189 100% 60%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(224 15% 6%) 0%, hsl(264 83% 20%) 50%, hsl(189 100% 25%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(224 15% 4%) 0%, hsl(264 50% 15%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(224 15% 8%) 0%, hsl(224 13% 10%) 100%);
+    --gradient-glow: linear-gradient(90deg, hsl(189 100% 60% / 0.2) 0%, hsl(264 83% 65% / 0.2) 50%, hsl(213 100% 65% / 0.2) 100%);
+
+    /* Shadows & Glows */
+    --shadow-glow: 0 0 40px hsl(189 100% 60% / 0.3);
+    --shadow-card: 0 8px 32px hsl(224 15% 0% / 0.4);
+    --shadow-hover: 0 12px 48px hsl(189 100% 60% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +127,133 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-inter;
+    background: var(--gradient-cosmic);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Button Variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground px-8 py-4 rounded-lg font-semibold;
+    @apply hover:shadow-[var(--shadow-glow)] transition-[var(--transition-smooth)];
+    @apply hover:scale-105 hover:from-primary-glow hover:to-accent-glow;
+  }
+
+  .btn-ghost {
+    @apply border border-border/50 text-foreground px-6 py-3 rounded-lg font-medium;
+    @apply hover:bg-card hover:border-primary/50 transition-[var(--transition-smooth)];
+    @apply hover:text-primary hover:shadow-lg;
+  }
+
+  .btn-glow {
+    @apply bg-gradient-to-r from-secondary to-primary text-secondary-foreground px-6 py-3 rounded-lg font-semibold;
+    @apply hover:shadow-[var(--shadow-hover)] transition-[var(--transition-smooth)];
+    @apply hover:scale-105;
+  }
+
+  /* Card Variants */
+  .card-glass {
+    @apply bg-gradient-to-br from-card/50 to-card-secondary/30 backdrop-blur-sm;
+    @apply border border-border/20 rounded-xl p-6;
+    @apply shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)];
+    @apply hover:scale-105 transition-[var(--transition-smooth)];
+  }
+
+  .card-glow {
+    @apply bg-gradient-to-br from-card to-card-secondary;
+    @apply border border-border/30 rounded-xl p-8;
+    @apply shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-glow)];
+    @apply hover:scale-105 transition-[var(--transition-smooth)];
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-glow opacity-0 hover:opacity-100;
+    @apply transition-opacity duration-500;
+    pointer-events: none;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground;
+    @apply transition-[var(--transition-fast)] relative;
+    @apply hover:scale-105;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary;
+    @apply transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Skills Progress */
+  .skill-bar {
+    @apply bg-muted rounded-full h-3 overflow-hidden;
+  }
+
+  .skill-progress {
+    @apply h-full bg-gradient-to-r from-primary to-accent rounded-full;
+    @apply shadow-[0_0_20px_hsl(var(--primary)/0.5)];
+    animation: fillSkill 2s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.8);
+  }
+}
+
+@keyframes fillSkill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--skill-width);
   }
 }
