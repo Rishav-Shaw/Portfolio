@@ -11,13 +11,7 @@ const Hero = () => {
           <div className="space-y-4">
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
               Hi, I'm{' '}
-              <span 
-                className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent"
-                style={{ 
-                  filter: 'drop-shadow(0 0 20px hsl(var(--primary) / 0.5)) drop-shadow(0 0 40px hsl(var(--accent) / 0.3))',
-                  animation: 'glow 2s ease-in-out infinite alternate'
-                }}
-              >
+              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-glow">
                 Rishav Shaw
               </span>
             </h1>
