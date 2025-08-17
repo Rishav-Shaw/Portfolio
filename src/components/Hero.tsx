@@ -1,3 +1,4 @@
+
 import { ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import rishavProfile from '@/assets/rishav-profile.jpg';
@@ -11,7 +12,7 @@ const Hero = () => {
           <div className="space-y-4">
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
               Hi, I'm{' '}
-              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-glow">
+              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
                 Rishav Shaw
               </span>
             </h1>
