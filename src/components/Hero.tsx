@@ -11,8 +11,9 @@ const Hero = () => {
           <div className="space-y-4">
             <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
               Hi, I'm{' '}
-              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-glow">
-                Rishav Shaw
+              <span className="relative bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+                <span className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent blur-sm opacity-50 animate-pulse"></span>
+                <span className="relative">Rishav Shaw</span>
               </span>
             </h1>
             <h2 className="text-2xl lg:text-3xl font-medium text-muted-foreground">
