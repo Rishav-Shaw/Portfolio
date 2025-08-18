@@ -62,9 +62,6 @@ const Hero = () => {
               alt="Rishav Shaw - Graphic Designer"
               className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-4 border-primary/20 shadow-2xl hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-r from-accent to-secondary rounded-full flex items-center justify-center animate-bounce">
-              <span className="text-2xl">🎨</span>
-            </div>
           </div>
         </div>
       </div>
