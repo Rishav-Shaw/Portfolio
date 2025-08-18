@@ -1,7 +1,6 @@
 
 import { ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import rishavProfile from '@/assets/rishav-profile.jpg';
 
 const Hero = () => {
   return (
@@ -59,7 +58,7 @@ const Hero = () => {
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-full blur-3xl opacity-30 animate-pulse"></div>
             <img 
-              src={rishavProfile} 
+              src="/lovable-uploads/4856bfb3-659e-4d0f-a384-05c56a4ca50b.png" 
               alt="Rishav Shaw - Graphic Designer"
               className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-4 border-primary/20 shadow-2xl hover:scale-105 transition-transform duration-500"
             />
