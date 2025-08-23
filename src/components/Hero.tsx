@@ -1,10 +1,7 @@
-
 import { ArrowRight, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 const Hero = () => {
-  return (
-    <section className="min-h-screen flex items-center justify-center pt-16 px-4">
+  return <section className="min-h-screen flex items-center justify-center pt-16 px-4">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
         {/* Text Content */}
         <div className="text-center lg:text-left space-y-8 animate-fade-in">
@@ -39,7 +36,7 @@ const Hero = () => {
           {/* Quick Stats */}
           <div className="flex flex-wrap gap-8 justify-center lg:justify-start pt-8">
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary">50+</div>
+              <div className="text-2xl font-bold text-primary">No</div>
               <div className="text-sm text-muted-foreground">Projects</div>
             </div>
             <div className="text-center">
@@ -57,16 +54,10 @@ const Hero = () => {
         <div className="flex justify-center lg:justify-end animate-slide-up">
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-full blur-3xl opacity-30 animate-pulse"></div>
-            <img 
-              src="/lovable-uploads/4856bfb3-659e-4d0f-a384-05c56a4ca50b.png" 
-              alt="Rishav Shaw - Graphic Designer"
-              className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-4 border-primary/20 shadow-2xl hover:scale-105 transition-transform duration-500"
-            />
+            <img src="/lovable-uploads/4856bfb3-659e-4d0f-a384-05c56a4ca50b.png" alt="Rishav Shaw - Graphic Designer" className="relative w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-4 border-primary/20 shadow-2xl hover:scale-105 transition-transform duration-500" />
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
