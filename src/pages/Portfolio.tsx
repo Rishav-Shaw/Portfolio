@@ -176,9 +176,6 @@ const Portfolio = () => {
             >
               Start a Project
             </button>
-            <button className="btn-ghost">
-              Download Portfolio
-            </button>
           </div>
         </div>
       </section>
