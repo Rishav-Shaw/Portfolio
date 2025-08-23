@@ -1,9 +1,11 @@
 import Navigation from '@/components/Navigation';
 import { ExternalLink, Eye } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const navigate = useNavigate();
 
   const categories = ['All', 'Logos', 'Posters', 'Thumbnails', 'Brand Identity'];
 
@@ -168,7 +170,10 @@ const Portfolio = () => {
             Let's collaborate on your next project and create something amazing together.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="btn-hero">
+            <button 
+              className="btn-hero"
+              onClick={() => navigate('/contact')}
+            >
               Start a Project
             </button>
             <button className="btn-ghost">
