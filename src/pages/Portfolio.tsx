@@ -1,10 +1,11 @@
 import Navigation from '@/components/Navigation';
-import { ExternalLink, Eye } from 'lucide-react';
+import { ExternalLink, Eye, X } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedImage, setSelectedImage] = useState<{image: string, title: string} | null>(null);
   const navigate = useNavigate();
 
   const categories = ['All', 'Logos', 'Posters', 'Thumbnails', 'Brand Identity'];
@@ -123,7 +124,10 @@ const Portfolio = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="flex gap-4">
-                      <button className="p-3 bg-primary/20 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                      <button 
+                        onClick={() => setSelectedImage({image: project.image, title: project.title})}
+                        className="p-3 bg-primary/20 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                      >
                         <Eye size={20} />
                       </button>
                       <button className="p-3 bg-primary/20 backdrop-blur-sm rounded-full text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
@@ -179,6 +183,29 @@ const Portfolio = () => {
           </div>
         </div>
       </section>
+
+      {/* Image Modal */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md animate-fade-in"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div className="relative max-w-4xl max-h-[90vh] animate-scale-in">
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute -top-4 -right-4 z-10 p-2 bg-background border border-border rounded-full text-foreground hover:bg-card transition-colors"
+            >
+              <X size={20} />
+            </button>
+            <img
+              src={selectedImage.image}
+              alt={selectedImage.title}
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
