@@ -165,11 +165,8 @@ const Contact = () => {
               {/* Contact Methods */}
               <div className="space-y-6">
                 {contactInfo.map((contact, index) => (
-                  <a
+                  <div
                     key={index}
-                    href={contact.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="card-glass flex items-center gap-4 group hover:scale-105 transition-all duration-300"
                   >
                     <div className="p-3 bg-gradient-to-r from-primary to-accent rounded-lg text-primary-foreground group-hover:scale-110 transition-transform duration-300">
@@ -181,7 +178,7 @@ const Contact = () => {
                         {contact.value}
                       </div>
                     </div>
-                  </a>
+                  </div>
                 ))}
               </div>
 
